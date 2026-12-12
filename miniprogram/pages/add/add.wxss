@@ -1,0 +1,19 @@
+.add-page { padding: 32rpx 28rpx; }
+.head { display: flex; flex-direction: column; gap: 8rpx; margin-bottom: 28rpx; }
+.h1 { font-size: 40rpx; font-weight: 700; color: var(--text-1); }
+.sub { font-size: 26rpx; color: var(--text-3); }
+
+.box {
+  background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 24rpx; border: 1rpx solid var(--border);
+}
+.url-input {
+  width: 100%; min-height: 200rpx; font-size: 28rpx; color: var(--text-1);
+  box-sizing: border-box; line-height: 1.5;
+}
+.row { margin: 16rpx 0 20rpx; }
+.paste { width: 100%; }
+.submit { width: 100%; }
+
+.tips { margin-top: 36rpx; display: flex; flex-direction: column; gap: 12rpx; padding: 0 8rpx; }
+.tips text { font-size: 24rpx; color: var(--text-3); }

@@ -1,0 +1,15 @@
+{
+  "description": "资讯库小程序 - 一键收录",
+  "miniprogramRoot": "./",
+  "projectname": "sjwb-miniprogram",
+  "appid": "touristappid",
+  "setting": {
+    "es6": true,
+    "minified": false,
+    "urlCheck": false,
+    "postcss": true,
+    "lazyCodeLoading": "requiredComponents"
+  },
+  "compileType": "miniprogram",
+  "libVersion": "latest"
+}

@@ -1,0 +1,21 @@
+<view class="page add-page">
+  <view class="head">
+    <text class="h1">一键收录</text>
+    <text class="sub">粘贴链接，AI 自动提炼摘要与解读</text>
+  </view>
+
+  <view class="box">
+    <textarea class="url-input" placeholder="粘贴文章链接，如 https://mp.weixin.qq.com/s/..."
+      value="{{url}}" bindinput="onInput" auto-height maxlength="2000" />
+    <view class="row">
+      <button class="btn-ghost paste" bindtap="paste">粘贴剪贴板</button>
+    </view>
+    <button class="btn-primary submit" loading="{{submitting}}" bindtap="submit">收录</button>
+    <view wx:if="{{msg}}" class="msg {{msgType}}">{{msg}}</view>
+  </view>
+
+  <view class="tips">
+    <text>· 支持公众号、头条、newsletter 等任意网页链接</text>
+    <text>· 抓取失败会先占位，可在详情页补录正文</text>
+  </view>
+</view>

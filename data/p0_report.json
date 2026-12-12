@@ -1,0 +1,207 @@
+{
+  "generated_at": "2026-11-06 15:57:34",
+  "summary": {
+    "total": 8,
+    "body_ok": 6,
+    "field_rates": {
+      "title": 1.0,
+      "author": 0.625,
+      "published_at": 0.75,
+      "body": 0.75
+    }
+  },
+  "rows": [
+    {
+      "group": "weixin",
+      "url": "http://mp.weixin.qq.com/s?__biz=MzAwNDE5NTkwNA==&mid=2247484257&idx=1&sn=042f762239b0290f81d66416c1a39155&chksm=9ac856fea71d682a3a86b815e70c1cdbb39bf3fc4cfecafc1e664427d183ee36f3f1c0226c0f",
+      "final_url": "https://mp.weixin.qq.com/s?__biz=MzAwNDE5NTkwNA%3D%3D&mid=2247484257&idx=1&sn=042f762239b0290f81d66416c1a39155&chksm=9ac856fea71d682a3a86b815e70c1cdbb39bf3fc4cfecafc1e664427d183ee36f3f1c0226c0f",
+      "platform": "weixin",
+      "tier": "A",
+      "adapter": "weixin",
+      "status": "ok",
+      "http": 200,
+      "reason": "",
+      "title": "飞书群机器人：5分钟接入，让AI主动给你推送消息",
+      "author": "Mason的小窝",
+      "published_at": "2026-09-21 14:21:50",
+      "date_source": "script",
+      "date_precision": "second",
+      "body_chars": 3615,
+      "got": {
+        "title": true,
+        "author": true,
+        "published_at": true,
+        "body": true
+      },
+      "elapsed": 1.15
+    },
+    {
+      "group": "weixin",
+      "url": "http://mp.weixin.qq.com/s?__biz=MzYzNzg4MTI5Ng==&mid=2247483905&idx=1&sn=3e86dac9b44f658e67e337b0c986d7a1&chksm=f12428f61ae9f6de82782b8e3fda5540f485519f8b837f35146ef3b6b0627e524e1b59d8c151",
+      "final_url": "https://mp.weixin.qq.com/s?__biz=MzYzNzg4MTI5Ng%3D%3D&mid=2247483905&idx=1&sn=3e86dac9b44f658e67e337b0c986d7a1&chksm=f12428f61ae9f6de82782b8e3fda5540f485519f8b837f35146ef3b6b0627e524e1b59d8c151",
+      "platform": "weixin",
+      "tier": "A",
+      "adapter": "weixin",
+      "status": "ok",
+      "http": 200,
+      "reason": "",
+      "title": "喂饭级教程｜飞书群机器人搭建+影刀联动，实现自动化进度和异常实时通知",
+      "author": "RPA提效通关",
+      "published_at": "2026-05-31 08:41:31",
+      "date_source": "script",
+      "date_precision": "second",
+      "body_chars": 3075,
+      "got": {
+        "title": true,
+        "author": true,
+        "published_at": true,
+        "body": true
+      },
+      "elapsed": 0.89
+    },
+    {
+      "group": "toutiao",
+      "url": "https://www.toutiao.com/article/7703652871627178530/",
+      "final_url": "https://m.toutiao.com/article/7703652871627178530/",
+      "platform": "toutiao",
+      "tier": "A",
+      "adapter": "toutiao",
+      "status": "ok",
+      "http": 200,
+      "reason": "",
+      "title": "“中国芯”与“十五五”一起跃动",
+      "author": "中国青年报",
+      "published_at": "2026-11-03 03:07:51",
+      "date_source": "script",
+      "date_precision": "second",
+      "body_chars": 3127,
+      "got": {
+        "title": true,
+        "author": true,
+        "published_at": true,
+        "body": true
+      },
+      "elapsed": 0.56
+    },
+    {
+      "group": "toutiao",
+      "url": "https://m.toutiao.com/article/7686748594451333673",
+      "final_url": "https://m.toutiao.com/article/7686748594451333673/",
+      "platform": "toutiao",
+      "tier": "A",
+      "adapter": "toutiao",
+      "status": "ok",
+      "http": 200,
+      "reason": "",
+      "title": "全球科技日报 · 今日AI 与机器人——结构化详解",
+      "author": "阿牛",
+      "published_at": "2026-09-18 14:11:52",
+      "date_source": "script",
+      "date_precision": "second",
+      "body_chars": 10170,
+      "got": {
+        "title": true,
+        "author": true,
+        "published_at": true,
+        "body": true
+      },
+      "elapsed": 0.65
+    },
+    {
+      "group": "toutiao",
+      "url": "https://web.toutiao.com/article/7702380708778344987",
+      "final_url": "https://m.toutiao.com/article/7702380708778344987/",
+      "platform": "toutiao",
+      "tier": "A",
+      "adapter": "toutiao",
+      "status": "ok",
+      "http": 200,
+      "reason": "",
+      "title": "对话方兴东：华为的“无人区”，与中国科技的下半场",
+      "author": "霞光社",
+      "published_at": "2026-10-30 16:58:03",
+      "date_source": "script",
+      "date_precision": "second",
+      "body_chars": 7752,
+      "got": {
+        "title": true,
+        "author": true,
+        "published_at": true,
+        "body": true
+      },
+      "elapsed": 0.58
+    },
+    {
+      "group": "generic",
+      "url": "https://example.com/",
+      "final_url": "https://example.com/",
+      "platform": "example.com",
+      "tier": "C",
+      "adapter": "none",
+      "status": "failed",
+      "http": 200,
+      "reason": "正文过短（0 字）或不可提取",
+      "title": "Example Domain",
+      "author": "",
+      "published_at": "",
+      "date_source": "",
+      "date_precision": "",
+      "body_chars": 0,
+      "got": {
+        "title": true,
+        "author": false,
+        "published_at": false,
+        "body": false
+      },
+      "elapsed": 0.92
+    },
+    {
+      "group": "generic",
+      "url": "https://www.python.org/",
+      "final_url": "https://www.python.org/",
+      "platform": "www.python.org",
+      "tier": "B",
+      "adapter": "generic",
+      "status": "partial",
+      "http": 200,
+      "reason": "",
+      "title": "Welcome to Python.org",
+      "author": "",
+      "published_at": "2026-11-05 14:05:46",
+      "date_source": "dom",
+      "date_precision": "second",
+      "body_chars": 2251,
+      "got": {
+        "title": true,
+        "author": false,
+        "published_at": true,
+        "body": true
+      },
+      "elapsed": 0.27
+    },
+    {
+      "group": "generic",
+      "url": "https://open.feishu.cn/document/client-docs/bot-v3/add-custom-bot",
+      "final_url": "https://open.feishu.cn/document/client-docs/bot-v3/add-custom-bot",
+      "platform": "open.feishu.cn",
+      "tier": "C",
+      "adapter": "none",
+      "status": "failed",
+      "http": 200,
+      "reason": "SPA 壳：正文由前端 JavaScript 渲染",
+      "title": "自定义机器人使用指南 - 开发指南 - 飞书开放平台",
+      "author": "",
+      "published_at": "",
+      "date_source": "",
+      "date_precision": "",
+      "body_chars": 0,
+      "got": {
+        "title": true,
+        "author": false,
+        "published_at": false,
+        "body": false
+      },
+      "elapsed": 0.17
+    }
+  ]
+}

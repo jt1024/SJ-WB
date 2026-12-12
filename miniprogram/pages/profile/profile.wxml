@@ -1,0 +1,36 @@
+<view class="page profile-page">
+  <view class="hero">
+    <view class="avatar"><text class="avatar-txt">{{loggedIn ? username[0] : '?'}}</text></view>
+    <text class="name">{{loggedIn ? username : '未登录'}}</text>
+    <text wx:if="{{loggedIn && role === 'admin'}}" class="role">管理员</text>
+  </view>
+
+  <block wx:if="{{!loggedIn}}">
+    <view class="box">
+      <view class="field">
+        <text class="label">用户名</text>
+        <input class="input" placeholder="用户名" value="{{username_i}}" bindinput="onUser" />
+      </view>
+      <view class="field">
+        <text class="label">密码</text>
+        <input class="input" placeholder="密码" password value="{{password_i}}" bindinput="onPwd" />
+      </view>
+      <button class="btn-primary" loading="{{loading}}" bindtap="doLogin">登录</button>
+      <view wx:if="{{err}}" class="msg err">{{err}}</view>
+    </view>
+    <view class="tip">登录后可在小程序内一键收录与查看资讯流。</view>
+  </block>
+
+  <block wx:else>
+    <view class="box">
+      <button class="btn-ghost" bindtap="doLogout">退出登录</button>
+    </view>
+    <view class="tip">当前账号：{{username}}（{{role === 'admin' ? '管理员' : '普通用户'}}）</view>
+  </block>
+
+  <view class="note">
+    <text class="note-title">关于后端</text>
+    <text class="note-line">小程序通过 config.js 的 BASE_URL 连接你的资讯库后端。</text>
+    <text class="note-line">需为 HTTPS 公网地址，并在微信公众平台登记为 request 合法域名。</text>
+  </view>
+</view>

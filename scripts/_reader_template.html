@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>刀姐doris 文章库</title>
+<style>
+:root { --bg:#f7f7f5; --card:#fff; --line:#e6e4df; --fg:#1c1b19; --muted:#7a7770;
+  --accent:#b8512d; --tag:#f0eee9; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#161513; --card:#1e1d1a; --line:#33312c; --fg:#e8e6e1; --muted:#9b978e;
+    --accent:#e0805a; --tag:#282620; }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg);
+  font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+header { position:sticky; top:0; z-index:20; background:var(--card);
+  border-bottom:1px solid var(--line); padding:14px 20px; }
+h1 { margin:0 0 4px; font-size:19px; font-weight:650; }
+.sub { color:var(--muted); font-size:13px; margin-bottom:12px; }
+.bar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+input,select,button { font:inherit; padding:7px 11px; border:1px solid var(--line);
+  border-radius:7px; background:var(--bg); color:var(--fg); }
+input[type=search] { flex:1; min-width:190px; }
+button { cursor:pointer; }
+button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+#count { color:var(--muted); font-size:13px; margin-left:auto; white-space:nowrap; }
+main { max-width:1000px; margin:0 auto; padding:18px 20px 60px; }
+article { background:var(--card); border:1px solid var(--line); border-radius:10px;
+  margin-bottom:10px; overflow:hidden; }
+.head { padding:13px 16px; cursor:pointer; display:flex; gap:12px; align-items:flex-start; }
+.head:hover { background:var(--tag); }
+.head .no { color:var(--muted); font-size:12px; min-width:42px; padding-top:3px; }
+.title { font-weight:600; font-size:15.5px; }
+.meta { color:var(--muted); font-size:12.5px; margin-top:4px; display:flex; gap:8px;
+  flex-wrap:wrap; align-items:center; }
+.tag { background:var(--tag); border:1px solid var(--line); border-radius:5px; padding:1px 6px;
+  font-size:11.5px; color:var(--muted); }
+.body { padding:0 16px 0 70px; border-top:1px solid var(--line); white-space:pre-wrap;
+  font-size:14.5px; color:var(--fg); max-height:0; overflow:hidden; transition:max-height .18s ease; }
+article.open .body { max-height:none; padding-top:14px; padding-bottom:18px; }
+article.open .head { background:var(--tag); }
+.src { color:var(--accent); text-decoration:none; font-size:12.5px; }
+.empty { text-align:center; color:var(--muted); padding:60px 20px; }
+mark { background:#ffe08a; color:inherit; border-radius:2px; }
+@media (prefers-color-scheme: dark) { mark { background:#7a5c1e; color:#fff; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>刀姐doris 文章库</h1>
+  <div class="sub">__SUB__</div>
+  <div class="bar">
+    <input type="search" id="q" placeholder="搜索标题或正文关键词…" autocomplete="off">
+    <select id="fy"><option value="">全部年份</option>__YEAR_OPTS__</select>
+    <select id="fg"><option value="">全部主题</option>__THEME_OPTS__</select>
+    <select id="fp"><option value="">全部形态</option>__TYPE_OPTS__</select>
+    <select id="fs"><option value="">全部来源</option><option value="mp">公众号原文</option><option value="netease">网易转载</option></select>
+    <button id="expand">展开全部</button>
+    <span id="count"></span>
+  </div>
+</header>
+<main id="list"></main>
+<script>
+const DATA = __PAYLOAD__;
+const list = document.getElementById('list');
+const q = document.getElementById('q'), fy = document.getElementById('fy'),
+      fg = document.getElementById('fg'), fp = document.getElementById('fp'),
+      fs = document.getElementById('fs');
+const countEl = document.getElementById('count');
+
+const ENT = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ENT[c]);
+
+function hl(text, kw) {
+  const safe = esc(text);
+  if (!kw) return safe;
+  const k = kw.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');
+  return safe.replace(new RegExp(k, 'gi'), m => '<mark>' + m + '</mark>');
+}
+
+function card(a, kw, idx) {
+  const el = document.createElement('article');
+  el.innerHTML =
+    '<div class="head">' +
+      '<div class="no">#' + (idx + 1) + '</div>' +
+      '<div style="flex:1">' +
+        '<div class="title">' + hl(a.t, kw) + '</div>' +
+        '<div class="meta">' +
+          '<span>' + esc(a.d || '日期未知') + '</span>' +
+          '<span class="tag">' + esc(a.g) + '</span>' +
+          '<span class="tag">' + esc(a.p) + '</span>' +
+          '<span class="tag">' + a.n + ' 字</span>' +
+          '<span class="tag">' + (a.s === 'mp' ? '公众号原文' : '网易转载') + '</span>' +
+          '<a class="src" href="' + esc(a.u) + '" target="_blank" rel="noopener">看原文 ↗</a>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="body">' + hl(a.b, kw) + '</div>';
+  el.querySelector('.head').addEventListener('click', e => {
+    if (e.target.classList.contains('src')) return;
+    el.classList.toggle('open');
+  });
+  return el;
+}
+
+function render() {
+  const kw = q.value.trim();
+  const kwl = kw.toLowerCase();
+  const res = DATA.filter(a => {
+    if (fy.value && !(a.d || '').startsWith(fy.value)) return false;
+    if (fg.value && a.g !== fg.value) return false;
+    if (fp.value && a.p !== fp.value) return false;
+    if (fs.value && a.s !== fs.value) return false;
+    if (kwl && !(a.t + ' ' + a.b).toLowerCase().includes(kwl)) return false;
+    return true;
+  });
+  list.innerHTML = '';
+  if (!res.length) {
+    list.innerHTML = '<div class="empty">没有匹配的文章，换个关键词试试</div>';
+  } else {
+    const frag = document.createDocumentFragment();
+    res.forEach((a, i) => frag.appendChild(card(a, kw, i)));
+    list.appendChild(frag);
+  }
+  countEl.textContent = res.length + ' / ' + DATA.length + ' 篇';
+}
+
+[q, fy, fg, fp, fs].forEach(el => el.addEventListener('input', render));
+document.getElementById('expand').addEventListener('click', e => {
+  const all = list.children.length;
+  const open = document.querySelectorAll('article.open').length === all;
+  document.querySelectorAll('article').forEach(a => a.classList.toggle('open', !open));
+  e.target.textContent = open ? '展开全部' : '收起全部';
+});
+render();
+</script>
+</body>
+</html>

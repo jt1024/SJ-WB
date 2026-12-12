@@ -1,0 +1,66 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="state-box">
+    <view class="spinner"></view><text>加载中…</text>
+  </view>
+
+  <view wx:elif="{{error}}" class="state-box">
+    <text class="err">{{error}}</text>
+  </view>
+
+  <block wx:else>
+    <view class="card head-card" style="border-left-color:{{a._color}}">
+      <view class="card-top">
+        <text class="badge" style="background:{{a._color}}1a;color:{{a._color}}">{{a._cat}}</text>
+        <text class="badge tier">{{a._tier}}</text>
+        <text class="badge state">{{a._state}}</text>
+        <text wx:if="{{a._usage}}" class="badge usage">{{a._usage}}</text>
+      </view>
+      <text class="title">{{a.title}}</text>
+      <view class="meta">
+        <text class="muted">原文 {{a._pub}}</text>
+        <text class="muted"> · 收录 {{a._col}}</text>
+      </view>
+      <text wx:if="{{a.source || a.author}}" class="muted src">{{a.source}}{{a.author ? ' · ' + a.author : ''}}</text>
+    </view>
+
+    <view class="card ai">
+      <text class="sec-title">一句话结论</text>
+      <text class="verdict">{{a.one_line_verdict || '—'}}</text>
+
+      <text wx:if="{{a.summary}}" class="sec-title">摘要</text>
+      <text wx:if="{{a.summary}}" class="para">{{a.summary}}</text>
+
+      <text wx:if="{{a.interpretation}}" class="sec-title">智能解读</text>
+      <text wx:if="{{a.interpretation}}" class="para">{{a.interpretation}}</text>
+
+      <view class="ai-foot">
+        <text wx:if="{{a.worth_reading === 1}}" class="tag ok">值得读全文</text>
+        <text wx:if="{{a.read_minutes}}" class="tag">约 {{a.read_minutes}} 分钟</text>
+        <text wx:if="{{a.ai_mode === 'degraded'}}" class="tag warn">规则降级</text>
+      </view>
+
+      <view wx:if="{{a._tags.length}}" class="tags">
+        <text wx:for="{{a._tags}}" wx:key="*this" class="tag">#{{item}}</text>
+      </view>
+    </view>
+
+    <view class="card actions">
+      <text class="sec-title">阅读状态</text>
+      <view class="seg">
+        <view wx:for="{{states}}" wx:key="v"
+          class="seg-item {{a.read_state === item.v ? 'active' : ''}}"
+          bindtap="setReadState" data-v="{{item.v}}">{{item.t}}</view>
+      </view>
+
+      <text class="sec-title">用途标签</text>
+      <view class="seg">
+        <view wx:for="{{usages}}" wx:key="v"
+          class="seg-item {{a.usage_tag === item.v ? 'active' : ''}}"
+          bindtap="toggleUsage" data-tag="{{item.v}}">{{item.t}}</view>
+      </view>
+
+      <button class="btn-ghost link-btn" bindtap="openOrigin">复制原文链接</button>
+      <button class="btn-ghost del-btn" bindtap="remove">删除这条</button>
+    </view>
+  </block>
+</view>

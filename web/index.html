@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||''}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>资讯库 · 收录即消化</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">资讯库</div>
+    <div class="topright"><span id="who"></span><button class="icon-btn" data-action="toggleTheme" id="themeBtn" hidden>暗色</button><button class="link" data-action="logout" id="logoutBtn" hidden>退出</button></div>
+  </header>
+
+  <main>
+    <section id="view-auth" class="view">
+      <div class="auth-card">
+        <h1>收录即消化</h1>
+        <p class="muted">把转发链接粘进来，30 秒给结论，没读的也有出口。</p>
+        <div class="field"><label>用户名</label><input id="authUser" autocomplete="username" placeholder="至少 2 个字"></div>
+        <div class="field"><label>密码</label><input id="authPass" type="password" autocomplete="current-password" placeholder="至少 6 位"></div>
+        <div class="row">
+          <button class="primary" data-action="login">登录</button>
+          <button data-action="register">注册</button>
+        </div>
+        <p class="hint">首个注册用户自动成为管理员，可配置模型与推送渠道。</p>
+      </div>
+    </section>
+
+    <section id="view-inbox" class="view" hidden>
+      <div class="collect">
+        <input id="urlInput" type="url" inputmode="url" placeholder="粘贴公众号 / 头条 / 任意网页链接">
+        <button class="primary" data-action="add">收录</button>
+      </div>
+      <div id="statBar" class="statbar"></div>
+      <div class="filters">
+        <select id="fState"><option value="">全部状态</option><option value="unread">待读</option><option value="reading">在读</option><option value="expired">已降级</option><option value="done">已消化</option><option value="needs_body">待补全</option></select>
+        <select id="fCategory"><option value="">全部分类</option></select>
+        <select id="fUsage"><option value="">全部用途</option><option value="todo">要跟进</option><option value="reference">可参考</option><option value="outdated">已过时</option><option value="doubt">存疑</option></select>
+        <input id="fQuery" placeholder="搜索标题 / 摘要">
+      </div>
+      <div id="articleList" class="cards"></div>
+    </section>
+
+    <section id="view-article" class="view" hidden>
+      <button class="link back" data-action="back">返回待读</button>
+      <div id="articleDetail"></div>
+    </section>
+
+    <section id="view-digest" class="view" hidden>
+      <div class="section-head"><h2>周报与主题脉络</h2><button class="primary" data-action="preview">生成本期周报</button></div>
+      <p class="muted">每周五 20:00 自动生成，邮件 + 飞书错峰推送；微信待主体确认后启用。</p>
+      <pre id="digestText" class="digest-text">点击「生成本期周报」查看。</pre>
+      <div id="digestActions"></div>
+      <h3>历史周报</h3>
+      <div id="digestList" class="cards"></div>
+    </section>
+
+    <section id="view-settings" class="view" hidden>
+      <div class="section-head"><h2>配置</h2><span id="modeBadge" class="badge"></span></div>
+
+      <h3>AI 模型（开放注册表）</h3>
+      <div id="modelList" class="cards"></div>
+      <div class="panel">
+        <div class="grid2">
+          <div class="field"><label>标识 provider_code</label><input id="mCode" placeholder="例如 zhipu / minimax / 自建"></div>
+          <div class="field"><label>协议</label><select id="mProtocol"><option value="openai_compatible">openai_compatible</option><option value="native_sdk">native_sdk</option><option value="custom_adapter">custom_adapter</option></select></div>
+          <div class="field"><label>base_url</label><input id="mBase" placeholder="https://.../v1"></div>
+          <div class="field"><label>model_id</label><input id="mModel" placeholder="模型名"></div>
+          <div class="field"><label>API Key（留空保留原值）</label><input id="mKey" type="password" placeholder="仅存服务端，不回显"></div>
+          <div class="field"><label>成本提示</label><input id="mCost" placeholder="可选"></div>
+        </div>
+        <div class="row"><button class="primary" data-action="saveModel">保存并启用</button><button data-action="testModel">测试连通性</button></div>
+      </div>
+
+      <h3>推送渠道</h3>
+      <div id="channelList" class="cards"></div>
+      <div class="panel">
+        <h4>飞书群机器人</h4>
+        <div class="field"><label>webhook 地址</label><input id="chFeishu" placeholder="https://open.feishu.cn/open-apis/bot/v2/hook/..."></div>
+        <div class="field"><label>签名密钥（可选，建议开启）</label><input id="chFeishuSecret" type="password" placeholder="签名校验 secret"></div>
+        <div class="row"><button data-action="saveFeishu">保存飞书配置</button><button data-action="testFeishu">发送测试消息</button></div>
+        <h4>邮件（465/SSL 或 587/STARTTLS）</h4>
+        <div class="grid2">
+          <div class="field"><label>SMTP 主机</label><input id="chHost" placeholder="smtp.example.com"></div>
+          <div class="field"><label>端口</label><input id="chPort" value="465"></div>
+          <div class="field"><label>账号</label><input id="chUser"></div>
+          <div class="field"><label>密码 / 授权码</label><input id="chPass" type="password"></div>
+          <div class="field"><label>发件人（须与账号同域）</label><input id="chFrom"></div>
+          <div class="field"><label>收件人</label><input id="chTo"></div>
+        </div>
+        <div class="row"><button data-action="saveEmail">保存邮件配置</button><button data-action="testEmail">发送测试邮件</button></div>
+      </div>
+
+      <h3>分类评审（100 篇 / 8 周 / 未归类 &gt; 15% 触发）</h3>
+      <div id="reviewBox" class="panel">加载中…</div>
+
+      <h3>P0 抓取实测</h3>
+      <div id="p0Box" class="panel">加载中…</div>
+    </section>
+  </main>
+
+  <nav id="tabs" class="tabbar" hidden>
+    <button data-view="inbox" class="active">待读</button>
+    <button data-view="digest">周报</button>
+    <button data-view="settings">配置</button>
+  </nav>
+  <div id="toast" class="toast" hidden></div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

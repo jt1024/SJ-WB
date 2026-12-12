@@ -1,0 +1,48 @@
+<view class="page">
+  <view class="topbar">
+    <view class="brand">
+      <view class="dot"></view>
+      <text class="brand-name">资讯库</text>
+    </view>
+    <view class="top-right">
+      <text class="chip">待读 {{unread}}/{{total}}</text>
+      <view class="avatar-btn" bindtap="goProfile"><text class="avatar-txt">我</text></view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="state-box">
+    <view class="spinner"></view>
+    <text>加载中…</text>
+  </view>
+
+  <view wx:elif="{{error}}" class="state-box">
+    <text class="err">{{error}}</text>
+    <button class="retry-btn" bindtap="retry">重试</button>
+  </view>
+
+  <view wx:elif="{{list.length === 0}}" class="state-box">
+    <text class="empty-title">还没有收录</text>
+    <text class="empty-sub">点击右下角 + 粘贴链接，一键收录</text>
+  </view>
+
+  <scroll-view wx:else scroll-y class="list">
+    <view wx:for="{{list}}" wx:key="id" class="card"
+      style="border-left-color:{{item._color}}" bindtap="openDetail" data-id="{{item.id}}">
+      <view class="card-top">
+        <text class="badge" style="background:{{item._color}}1a;color:{{item._color}}">{{item._cat}}</text>
+        <text class="badge tier">{{item._tier}}</text>
+        <text class="badge state">{{item._state}}</text>
+        <text wx:if="{{item._usage}}" class="badge usage">{{item._usage}}</text>
+      </view>
+      <text class="card-title">{{item.title}}</text>
+      <text wx:if="{{item._summary}}" class="card-summary">{{item._summary}}</text>
+      <view class="card-foot">
+        <text class="muted">{{item._pub}}</text>
+        <text wx:if="{{item.source}}" class="muted"> · {{item.source}}</text>
+      </view>
+    </view>
+    <view class="list-foot">共 {{total}} 条</view>
+  </scroll-view>
+
+  <view class="fab" bindtap="goAdd"><text class="fab-plus">+</text></view>
+</view>

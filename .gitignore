@@ -1,0 +1,27 @@
+# ===== 密钥与本地配置（绝不提交）=====
+.env
+
+# ===== Python 缓存 =====
+__pycache__/
+*.py[cod]
+
+# ===== 数据库（含用户密码哈希与文章内容）=====
+*.db
+*.db-wal
+*.db-shm
+
+# ===== 采集原始数据（体积大、第三方全文版权敏感）=====
+data/**/*.jsonl
+data/doris/*.json
+data/tcj/*.json
+data/**/*.html
+data/**/*.log
+data/_probe/
+
+# ===== 内部工作记忆 =====
+.workbuddy/
+
+# ===== 编辑器与系统文件 =====
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,21 @@
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20rpx 28rpx; background: var(--surface);
+  border-bottom: 1rpx solid var(--border);
+}
+.brand { display: flex; align-items: center; gap: 12rpx; }
+.dot { width: 16rpx; height: 16rpx; border-radius: 50%; background: var(--primary); }
+.brand-name { font-size: 32rpx; font-weight: 700; color: var(--text-1); }
+.top-right { display: flex; align-items: center; gap: 18rpx; }
+.chip {
+  font-size: 24rpx; color: var(--text-2); background: var(--bg);
+  padding: 8rpx 16rpx; border-radius: 999rpx;
+}
+.avatar-btn {
+  width: 56rpx; height: 56rpx; border-radius: 50%; background: var(--primary-soft);
+  display: flex; align-items: center; justify-content: center;
+}
+.avatar-txt { font-size: 26rpx; color: var(--primary); font-weight: 600; }
+
+.list { padding-top: 20rpx; }
+.list-foot { text-align: center; color: var(--text-3); font-size: 24rpx; padding: 30rpx 0 10rpx; }

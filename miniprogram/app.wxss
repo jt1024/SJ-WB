@@ -1,0 +1,91 @@
+/* 设计令牌：沿用 web 端「靛蓝强调 + 中性灰 + 8px 栅格」规范 */
+page {
+  --primary: #4f46e5;
+  --primary-soft: #eef2ff;
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --text-1: #1f2430;
+  --text-2: #5b6472;
+  --text-3: #98a1b3;
+  --border: #eceef2;
+  --radius: 16rpx;
+  --radius-sm: 10rpx;
+  --shadow: 0 2rpx 12rpx rgba(20, 24, 40, 0.06);
+  --gap: 24rpx;
+
+  background: var(--bg);
+  color: var(--text-1);
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+
+.page { min-height: 100vh; padding-bottom: 160rpx; box-sizing: border-box; }
+
+/* 通用文本 */
+.muted { color: var(--text-3); font-size: 24rpx; }
+.ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 按钮 */
+.btn-primary {
+  background: var(--primary); color: #fff; border: none; border-radius: var(--radius-sm);
+  font-size: 30rpx; padding: 22rpx 0; text-align: center; line-height: 1.2;
+}
+.btn-primary[disabled] { opacity: 0.5; }
+.btn-ghost {
+  background: var(--surface); color: var(--text-2); border: 1rpx solid var(--border);
+  border-radius: var(--radius-sm); font-size: 28rpx; padding: 18rpx 0; text-align: center;
+}
+
+/* 徽章 */
+.badge {
+  display: inline-block; font-size: 22rpx; line-height: 1; padding: 8rpx 14rpx;
+  border-radius: 999rpx; background: var(--primary-soft); color: var(--primary);
+  margin-right: 12rpx;
+}
+.badge.tier { background: #f1f3f7; color: var(--text-2); }
+.badge.state { background: #eef6f0; color: #1f9d55; }
+.badge.usage { background: #fff4e5; color: #c77700; }
+
+/* 卡片 */
+.card {
+  background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
+  border-left: 6rpx solid var(--text-3);
+  padding: 24rpx 26rpx; margin: 0 24rpx 20rpx;
+}
+.card-top { display: flex; flex-wrap: wrap; align-items: center; margin-bottom: 14rpx; }
+.card-title { font-size: 30rpx; font-weight: 600; color: var(--text-1); line-height: 1.4; display: block; }
+.card-summary { font-size: 26rpx; color: var(--text-2); margin-top: 10rpx; display: block; }
+.card-foot { margin-top: 14rpx; display: flex; gap: 8rpx; }
+
+/* 状态框（加载/空/错误） */
+.state-box {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 120rpx 40rpx; gap: 24rpx; color: var(--text-2); text-align: center;
+}
+.empty-title { font-size: 32rpx; font-weight: 600; color: var(--text-1); }
+.empty-sub { font-size: 26rpx; color: var(--text-3); }
+.err { color: #e0483c; font-size: 26rpx; }
+.retry-btn { margin-top: 8rpx; font-size: 26rpx; color: var(--primary); background: none; border: none; }
+
+/* 加载转圈 */
+.spinner {
+  width: 48rpx; height: 48rpx; border: 5rpx solid var(--border);
+  border-top-color: var(--primary); border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* 浮动按钮 */
+.fab {
+  position: fixed; right: 40rpx; bottom: 60rpx; width: 104rpx; height: 104rpx;
+  border-radius: 50%; background: var(--primary); box-shadow: 0 8rpx 24rpx rgba(79, 70, 229, 0.35);
+  display: flex; align-items: center; justify-content: center; z-index: 20;
+}
+.fab-plus { color: #fff; font-size: 60rpx; line-height: 1; margin-top: -6rpx; }
+
+/* 提示信息 */
+.msg { margin-top: 20rpx; font-size: 26rpx; padding: 16rpx 20rpx; border-radius: var(--radius-sm); }
+.msg.err { background: #fdeceb; color: #e0483c; }
+.msg.warn { background: #fff4e5; color: #c77700; }
+.msg.ok { background: #eef6f0; color: #1f9d55; }
